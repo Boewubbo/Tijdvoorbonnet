@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonnet Weer - Is het tijd voor je Tam o' Shanter?</title>
+  <meta name="description" content="Check of het goed weer is om je Bonnet te dragen. Spoiler: het is ALTIJD Bonnet-weer!">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎩</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cameron-red: #8B0000;
+      --cameron-dark-red: #5C0000;
+      --cameron-green: #1B4D3E;
+      --cameron-dark-green: #0F2E25;
+      --gold: #D4AF37;
+      --cream: #F5F0E6;
+      --mist: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: linear-gradient(180deg, #2C3E50 0%, #1a252f 50%, #0F1419 100%);
+      min-height: 100vh;
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* Misty mountains background */
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .mountain {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      opacity: 0.3;
+    }
+
+    .mountain-1 {
+      height: 40vh;
+      background: linear-gradient(135deg, #1B4D3E 0%, #0F2E25 100%);
+      clip-path: polygon(0% 100%, 15% 40%, 30% 70%, 50% 20%, 70% 60%, 85% 30%, 100% 100%);
+    }
+
+    .mountain-2 {
+      height: 30vh;
+      background: linear-gradient(135deg, #2a5c4e 0%, #1B4D3E 100%);
+      clip-path: polygon(0% 100%, 20% 50%, 40% 80%, 60% 40%, 80% 70%, 100% 50%, 100% 100%);
+      opacity: 0.5;
+    }
+
+    .mist {
+      position: absolute;
+      bottom: 20vh;
+      width: 200%;
+      height: 15vh;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: mistFlow 20s linear infinite;
+    }
+
+    @keyframes mistFlow {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* Tartan pattern overlay */
+    .tartan-border {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--cameron-red) 0px,
+        var(--cameron-red) 20px,
+        var(--cameron-dark-red) 20px,
+        var(--cameron-dark-red) 22px,
+        var(--cameron-green) 22px,
+        var(--cameron-green) 42px,
+        var(--cameron-dark-green) 42px,
+        var(--cameron-dark-green) 44px
+      );
+      z-index: 100;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* Bonnet SVG */
+    .bonnet-container {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .bonnet-svg {
+      width: 120px;
+      height: 80px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+      animation: bonnetBob 3s ease-in-out infinite;
+    }
+
+    @keyframes bonnetBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      text-align: center;
+      color: var(--gold);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .motto {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .motto::before, .motto::after {
+      content: '⚔️';
+      margin: 0 0.5rem;
+    }
+
+    /* Input section */
+    .input-section {
+      background: rgba(0,0,0,0.3);
+      border: 2px solid var(--cameron-green);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 1rem 1.25rem;
+      font-size: 1.1rem;
+      font-family: 'Lora', serif;
+      border: 2px solid var(--cameron-green);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+    }
+
+    input[type="text"]::placeholder {
+      color: #888;
+      font-style: italic;
+    }
+
+    .check-button {
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cameron-red) 0%, var(--cameron-dark-red) 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .check-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+    }
+
+    .check-button:active {
+      transform: translateY(0);
+    }
+
+    .check-button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Analyzing section */
+    .analyzing-section {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .analyzing-section.active {
+      display: block;
+    }
+
+    .analyzing-spinner {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1.5rem;
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .analyzing-text {
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.1rem;
+      min-height: 1.5em;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Results section */
+    .results-section {
+      display: none;
+    }
+
+    .results-section.active {
+      display: block;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Weather card */
+    .weather-card {
+      background: rgba(0,0,0,0.4);
+      border: 2px solid var(--cameron-green);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .weather-location {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .weather-main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .weather-icon {
+      font-size: 3rem;
+    }
+
+    .weather-temp {
+      font-size: 2.5rem;
+      font-weight: 600;
+    }
+
+    .weather-details {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .weather-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Verdict */
+    .verdict-card {
+      background: linear-gradient(135deg, var(--cameron-green) 0%, var(--cameron-dark-green) 100%);
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .verdict-text {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Main verdict banner */
+    .main-verdict {
+      background: linear-gradient(135deg, var(--gold) 0%, #B8960C 100%);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-verdict h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--cameron-dark-red);
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.3);
+      margin-bottom: 0.5rem;
+    }
+
+    .verdict-ja {
+      font-family: 'Cinzel', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--cameron-dark-green);
+      text-shadow: 2px 2px 0 rgba(255,255,255,0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+    }
+
+    .confetti.active {
+      animation: confettiFall 3s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translateY(-100%) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(400%) rotate(720deg);
+      }
+    }
+
+    /* Burns quote */
+    .burns-quote {
+      background: rgba(0,0,0,0.3);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .burns-quote p {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .burns-author {
+      color: var(--gold);
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    /* Days counter */
+    .days-counter {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .days-counter p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .infinity {
+      font-size: 2rem;
+      color: var(--gold);
+      display: inline-block;
+      animation: infinityPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes infinityPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Share button */
+    .share-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      font-family: 'Lora', serif;
+      background: var(--cameron-green);
+      color: white;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .share-button:hover {
+      background: var(--cameron-dark-green);
+      transform: translateY(-2px);
+    }
+
+    /* Easter egg */
+    .easter-egg {
+      display: none;
+      background: linear-gradient(135deg, #666 0%, #444 100%);
+      border: 2px solid #888;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .easter-egg.active {
+      display: block;
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .easter-egg-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .easter-egg-text {
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .cameron-credit {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Error message */
+    .error-message {
+      display: none;
+      background: rgba(139, 0, 0, 0.3);
+      border: 2px solid var(--cameron-red);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .error-message.active {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .verdict-ja {
+        font-size: 3rem;
+      }
+
+      .input-group {
+        flex-direction: column;
+      }
+
+      .check-button {
+        width: 100%;
+      }
+
+      .weather-details {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tartan-border"></div>
+
+  <div class="background">
+    <div class="mountain mountain-2"></div>
+    <div class="mountain mountain-1"></div>
+    <div class="mist"></div>
+  </div>
+
+  <div class="container">
+    <!-- Bonnet illustration -->
+    <div class="bonnet-container">
+      <svg class="bonnet-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Toorie (pompom) -->
+        <circle cx="60" cy="12" r="10" fill="#D4AF37"/>
+        <circle cx="57" cy="10" r="2" fill="#B8960C"/>
+        <circle cx="63" cy="14" r="1.5" fill="#E8C547"/>
+
+        <!-- Main bonnet body -->
+        <ellipse cx="60" cy="45" rx="55" ry="25" fill="#1B4D3E"/>
+        <ellipse cx="60" cy="45" rx="55" ry="25" fill="url(#tartanPattern)" opacity="0.3"/>
+
+        <!-- Bonnet crown/dome -->
+        <path d="M15 45 Q20 20, 60 15 Q100 20, 105 45" fill="#2a5c4e"/>
+        <path d="M20 45 Q25 25, 60 20 Q95 25, 100 45" fill="#1B4D3E"/>
+
+        <!-- Headband -->
+        <ellipse cx="60" cy="50" rx="52" ry="18" fill="none" stroke="#8B0000" stroke-width="6"/>
+        <ellipse cx="60" cy="50" rx="52" ry="18" fill="none" stroke="#5C0000" stroke-width="2" stroke-dasharray="4 8"/>
+
+        <!-- Clan badge (simplified) -->
+        <circle cx="25" cy="50" r="8" fill="#D4AF37"/>
+        <circle cx="25" cy="50" r="5" fill="#1B4D3E"/>
+
+        <!-- Pattern definition -->
+        <defs>
+          <pattern id="tartanPattern" patternUnits="userSpaceOnUse" width="20" height="20">
+            <rect width="20" height="20" fill="#1B4D3E"/>
+            <line x1="0" y1="10" x2="20" y2="10" stroke="#8B0000" stroke-width="2"/>
+            <line x1="10" y1="0" x2="10" y2="20" stroke="#8B0000" stroke-width="2"/>
+          </pattern>
+        </defs>
+      </svg>
+    </div>
+
+    <h1>Bonnet Weer</h1>
+    <p class="subtitle">Is het tijd voor je Tam o' Shanter?</p>
+    <p class="motto">Aonaibh ri chéile — Verenig u!</p>
+
+    <!-- Input section -->
+    <div class="input-section">
+      <div class="input-group">
+        <input
+          type="text"
+          id="locationInput"
+          placeholder="Voer je locatie in, mannie..."
+          autocomplete="off"
+        >
+        <button class="check-button" id="checkButton" onclick="checkBonnetWeer()">
+          Check!
+        </button>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div class="error-message" id="errorMessage">
+      <p>Och nee! We konden het weer niet vinden. Probeer een andere locatie, aye?</p>
+    </div>
+
+    <!-- Analyzing section -->
+    <div class="analyzing-section" id="analyzingSection">
+      <div class="analyzing-spinner"></div>
+      <p class="analyzing-text" id="analyzingText"></p>
+    </div>
+
+    <!-- Easter egg for England -->
+    <div class="easter-egg" id="easterEgg">
+      <div class="easter-egg-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿➡️🚫</div>
+      <p class="easter-egg-text">
+        Och... Bonnet niet aanbevolen ten zuiden van de grens! 😉<br>
+        <small style="color: #999; margin-top: 0.5rem; display: block;">
+          (Maar stiekem draagt een echte Cameron 'm toch overal)
+        </small>
+      </p>
+    </div>
+
+    <!-- Results section -->
+    <div class="results-section" id="resultsSection">
+      <!-- Weather card -->
+      <div class="weather-card">
+        <p class="weather-location" id="weatherLocation">-</p>
+        <div class="weather-main">
+          <span class="weather-icon" id="weatherIcon">☀️</span>
+          <span class="weather-temp" id="weatherTemp">--°C</span>
+        </div>
+        <div class="weather-details">
+          <span class="weather-detail">
+            <span>💨</span>
+            <span id="weatherWind">-- km/u</span>
+          </span>
+          <span class="weather-detail">
+            <span>💧</span>
+            <span id="weatherHumidity">--%</span>
+          </span>
+          <span class="weather-detail" id="weatherConditionContainer">
+            <span id="weatherCondition">--</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Verdict -->
+      <div class="verdict-card">
+        <p class="verdict-text" id="verdictText">-</p>
+      </div>
+
+      <!-- Main verdict banner -->
+      <div class="main-verdict" id="mainVerdict">
+        <h2>BONNET WEER:</h2>
+        <div class="verdict-ja">JA!</div>
+        <!-- Confetti will be added here -->
+      </div>
+
+      <!-- Burns quote -->
+      <div class="burns-quote">
+        <p id="burnsQuote">-</p>
+        <p class="burns-author">— Robert Burns</p>
+      </div>
+
+      <!-- Days counter -->
+      <div class="days-counter">
+        <p>Dagen sinds het <strong>GEEN</strong> Bonnet-weer was:</p>
+        <span class="infinity">∞</span>
+      </div>
+
+      <!-- Share button -->
+      <button class="share-button" onclick="shareResult()">
+        <span>🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+        <span>Deel dit Bonnet-weer!</span>
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      Gemaakt met 💚 en een vleugje Schotse mist<br>
+      <a href="https://www.camerons-duinzwervers.nl" target="_blank">Camerons-Duinzwervers Haarlem</a>
+    </p>
+    <p class="cameron-credit">
+      De Tam o' Shanter: gedragen met trots sinds 1790 🏴󠁧󠁢󠁳󠁣󠁴󠁿
+    </p>
+  </footer>
+
+  <script>
+    // Analyzing texts
+    const analyzingTexts = [
+      "De oudsten van Clan Cameron raadplegen...",
+      "Toorie-windweerstand berekenen...",
+      "Checken of Robert Burns het goedkeurt...",
+      "Scannen op wilde haggis-interferentie...",
+      "Schotse mistwaarden analyseren...",
+      "Doedelzakmuziek op de wind detecteren...",
+      "Highland warrior spirit meten...",
+      "Whisky-dampen in de lucht checken..."
+    ];
+
+    // Weather verdicts based on conditions
+    const weatherVerdicts = {
+      sunny: [
+        "Stralend als een Schotse zomer! Alle 3 de dagen. Bonnet OP!",
+        "De zon schijnt! Zeldzaam in de Hooglanden, maar je Bonnet biedt perfecte schaduw!",
+        "Zonnig? Een Cameron wordt niet verbrand - de Bonnet beschermt!"
+      ],
+      rainy: [
+        "Ach, een beetje regen! Een echte Cameron blijft droog onder z'n Bonnet!",
+        "Regen? Dit is waarvoor de wollen Bonnet is UITGEVONDEN, laddie!",
+        "Nat weer! Perfect - je Bonnet absorbeert de Schotse tranen van de hemel!"
+      ],
+      windy: [
+        "Waait als in de Hooglanden! Perfect voor een dramatische entree!",
+        "Wind? Trek je Bonnet strak en loop als een echte Hooglandstrijder!",
+        "Stevige wind! De toorie zal wapperen als een vaandel van Clan Cameron!"
+      ],
+      snowy: [
+        "Sneeuw? Hier is de Bonnet voor UITGEVONDEN, mannie!",
+        "Witte vlokken! Je Bonnet houdt je hoofd warm als een Schotse knuffel!",
+        "Sneeuwstorm? De perfecte achtergrond voor een epische Bonnet-foto!"
+      ],
+      cloudy: [
+        "Grijze luchten? Net als thuis in Schotland! Bonnet goedgekeurd!",
+        "Bewolkt? Standaard Hooglandweer. Je Bonnet voelt zich thuis!",
+        "Wolken? De Schotse goden kijken goedkeurend naar je Bonnet!"
+      ],
+      foggy: [
+        "Mysterieus als Loch Ness... Ideaal voor een legendarisch Bonnet-moment!",
+        "Mist? Perfect om als een geheimzinnige Hooglandstrijder te verschijnen!",
+        "Nevelig weer! Je Bonnet maakt je onzichtbaar voor vijanden!"
+      ],
+      hot: [
+        "Warm? Zelfs de dapperste Hooglandstrijder zweet met trots onder z'n Bonnet!",
+        "Heet? De Bonnet is ademend! Net als een echte Cameron: altijd cool!",
+        "Zomerse hitte? Een lichte Bonnet is nog steeds een Bonnet, aye!"
+      ],
+      stormy: [
+        "Wild weer! Laat je innerlijke Hooglandkrijger los!",
+        "Storm? Dit is wanneer LEGENDES worden geboren! Bonnet OP!",
+        "Onweer? De Camerons vreesden nooit een beetje drama!"
+      ],
+      cold: [
+        "Koud? De Bonnet is je beste vriend! Wol houdt je warm!",
+        "Vrieskou? Een echte Schot lacht om de kou - met Bonnet!",
+        "IJzig? Perfect Bonnet-weer! Houd dat hoofd warm, mannie!"
+      ]
+    };
+
+    // Robert Burns quotes (in Dutch translation/adaptation)
+    const burnsQuotes = [
+      "De beste plannen van muizen en mannen gaan vaak mis — maar een Bonnet past altijd!",
+      "O, had ik de kracht om te zien hoe anderen ons zien — ze zouden onze prachtige Bonnets bewonderen!",
+      "Mijn hart is in de Hooglanden, mijn hart is niet hier — maar mijn Bonnet wel!",
+      "Vrijheid en whisky horen samen — net als een Cameron en zijn Bonnet!",
+      "Een man is een man, ondanks alles — vooral met een Bonnet op!",
+      "De gouden uren op engelenvleugels vlogen — maar de Bonnet blijft eeuwig!",
+      "Waar ook je Bonnet valt, daar is je thuis!",
+      "Sommigen hebben vlees en kunnen niet eten — maar iedereen kan een Bonnet dragen!"
+    ];
+
+    // Weather code to condition mapping (Open-Meteo codes)
+    function getWeatherCondition(code) {
+      if (code === 0) return { type: 'sunny', icon: '☀️', text: 'Helder' };
+      if (code === 1) return { type: 'sunny', icon: '🌤️', text: 'Grotendeels helder' };
+      if (code === 2) return { type: 'cloudy', icon: '⛅', text: 'Half bewolkt' };
+      if (code === 3) return { type: 'cloudy', icon: '☁️', text: 'Bewolkt' };
+      if (code >= 45 && code <= 48) return { type: 'foggy', icon: '🌫️', text: 'Mist' };
+      if (code >= 51 && code <= 55) return { type: 'rainy', icon: '🌧️', text: 'Motregen' };
+      if (code >= 56 && code <= 57) return { type: 'snowy', icon: '🌨️', text: 'IJzel' };
+      if (code >= 61 && code <= 65) return { type: 'rainy', icon: '🌧️', text: 'Regen' };
+      if (code >= 66 && code <= 67) return { type: 'snowy', icon: '🌨️', text: 'IJsregen' };
+      if (code >= 71 && code <= 77) return { type: 'snowy', icon: '❄️', text: 'Sneeuw' };
+      if (code >= 80 && code <= 82) return { type: 'rainy', icon: '🌦️', text: 'Buien' };
+      if (code >= 85 && code <= 86) return { type: 'snowy', icon: '🌨️', text: 'Sneeuwbuien' };
+      if (code >= 95 && code <= 99) return { type: 'stormy', icon: '⛈️', text: 'Onweer' };
+      return { type: 'cloudy', icon: '🌥️', text: 'Wisselend' };
+    }
+
+    function getTemperatureVerdict(temp, baseType) {
+      if (temp >= 30) return 'hot';
+      if (temp <= 0) return 'cold';
+      if (temp <= 5) return 'cold';
+      return baseType;
+    }
+
+    function getWindVerdict(windSpeed, baseType) {
+      if (windSpeed >= 40) return 'windy';
+      if (windSpeed >= 25) return 'windy';
+      return baseType;
+    }
+
+    function shuffleArray(array) {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function getRandomItem(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    async function checkBonnetWeer() {
+      const locationInput = document.getElementById('locationInput');
+      const location = locationInput.value.trim();
+
+      if (!location) {
+        locationInput.placeholder = "Vul eerst een locatie in, mannie!";
+        locationInput.focus();
+        return;
+      }
+
+      // Check for England easter egg
+      const lowerLocation = location.toLowerCase();
+      if (lowerLocation.includes('engeland') || lowerLocation.includes('england') ||
+          lowerLocation.includes('london') || lowerLocation.includes('manchester') ||
+          lowerLocation.includes('liverpool') || lowerLocation.includes('birmingham')) {
+        showEasterEgg();
+        return;
+      }
+
+      // Hide previous results and show analyzing
+      document.getElementById('resultsSection').classList.remove('active');
+      document.getElementById('easterEgg').classList.remove('active');
+      document.getElementById('errorMessage').classList.remove('active');
+      document.getElementById('analyzingSection').classList.add('active');
+      document.getElementById('checkButton').disabled = true;
+
+      // Run analyzing animation
+      const shuffledTexts = shuffleArray(analyzingTexts);
+      for (let i = 0; i < 5; i++) {
+        document.getElementById('analyzingText').textContent = shuffledTexts[i];
+        await sleep(800);
+      }
+
+      try {
+        // Geocode the location
+        const geoResponse = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=nl&format=json`
+        );
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+          throw new Error('Location not found');
+        }
+
+        const { latitude, longitude, name, country } = geoData.results[0];
+
+        // Get weather data
+        const weatherResponse = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`
+        );
+        const weatherData = await weatherResponse.json();
+
+        if (!weatherData.current) {
+          throw new Error('Weather data not available');
+        }
+
+        // Process weather data
+        const { temperature_2m, relative_humidity_2m, weather_code, wind_speed_10m } = weatherData.current;
+        const condition = getWeatherCondition(weather_code);
+
+        // Determine final verdict type based on all conditions
+        let verdictType = condition.type;
+        verdictType = getTemperatureVerdict(temperature_2m, verdictType);
+        verdictType = getWindVerdict(wind_speed_10m, verdictType);
+
+        // Get random verdict for this condition
+        const verdicts = weatherVerdicts[verdictType] || weatherVerdicts.cloudy;
+        const verdict = getRandomItem(verdicts);
+
+        // Get random Burns quote
+        const burnsQuote = getRandomItem(burnsQuotes);
+
+        // Hide analyzing, show results
+        document.getElementById('analyzingSection').classList.remove('active');
+
+        // Update weather display
+        document.getElementById('weatherLocation').textContent = `${name}, ${country}`;
+        document.getElementById('weatherIcon').textContent = condition.icon;
+        document.getElementById('weatherTemp').textContent = `${Math.round(temperature_2m)}°C`;
+        document.getElementById('weatherWind').textContent = `${Math.round(wind_speed_10m)} km/u`;
+        document.getElementById('weatherHumidity').textContent = `${relative_humidity_2m}%`;
+        document.getElementById('weatherCondition').textContent = condition.text;
+        document.getElementById('verdictText').textContent = verdict;
+        document.getElementById('burnsQuote').textContent = `"${burnsQuote}"`;
+
+        // Show results with animation
+        document.getElementById('resultsSection').classList.add('active');
+
+        // Trigger confetti
+        createConfetti();
+
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('analyzingSection').classList.remove('active');
+        document.getElementById('errorMessage').classList.add('active');
+      }
+
+      document.getElementById('checkButton').disabled = false;
+    }
+
+    function showEasterEgg() {
+      document.getElementById('resultsSection').classList.remove('active');
+      document.getElementById('analyzingSection').classList.remove('active');
+      document.getElementById('errorMessage').classList.remove('active');
+      document.getElementById('easterEgg').classList.add('active');
+    }
+
+    function createConfetti() {
+      const mainVerdict = document.getElementById('mainVerdict');
+      const colors = ['#D4AF37', '#8B0000', '#1B4D3E', '#fff', '#5C0000'];
+
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+        confetti.style.animationDuration = `${2 + Math.random() * 2}s`;
+        mainVerdict.appendChild(confetti);
+
+        setTimeout(() => confetti.classList.add('active'), 10);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function shareResult() {
+      const location = document.getElementById('weatherLocation').textContent;
+      const temp = document.getElementById('weatherTemp').textContent;
+      const verdict = document.getElementById('verdictText').textContent;
+
+      const shareText = `🏴󠁧󠁢󠁳󠁣󠁴󠁿 BONNET WEER CHECK - ${location}
+
+🌡️ ${temp}
+${verdict}
+
+✅ BONNET WEER: JA!
+
+Check jouw Bonnet-weer op tijdvoorbonnet.nl!
+
+#BonnetWeer #TamOShanter #Cameron`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Bonnet Weer Check',
+            text: shareText,
+            url: 'https://tijdvoorbonnet.nl'
+          });
+        } catch (err) {
+          // User cancelled or error - fallback to clipboard
+          copyToClipboard(shareText);
+        }
+      } else {
+        copyToClipboard(shareText);
+      }
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.share-button');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<span>✅</span><span>Gekopieerd naar klembord!</span>';
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+        }, 2000);
+      });
+    }
+
+    // Enter key to submit
+    document.getElementById('locationInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkBonnetWeer();
+      }
+    });
+
+    // Focus input on load
+    window.addEventListener('load', () => {
+      document.getElementById('locationInput').focus();
+    });
+  </script>
+</body>
+</html>
