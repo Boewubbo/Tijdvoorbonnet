@@ -131,18 +131,29 @@
       transform: scale(1.1) rotate(5deg);
     }
 
-    /* Bonnet SVG */
+    /* Bonnet image from photo */
     .bonnet-container {
       text-align: center;
       margin-bottom: 0.5rem;
     }
 
-    .bonnet-svg {
-      width: 140px;
-      height: 100px;
+    .bonnet-image {
+      width: 160px;
+      height: 120px;
+      background-image: url('unnamed.jpg');
+      background-repeat: no-repeat;
       filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
       animation: gentleBob 4s ease-in-out infinite;
+      margin: 0 auto;
     }
+
+    /* Bonnet positions in sprite - 6 bonnets */
+    .bonnet-1 { background-size: 580px auto; background-position: -15px -5px; }
+    .bonnet-2 { background-size: 580px auto; background-position: -185px -5px; }
+    .bonnet-3 { background-size: 650px auto; background-position: -480px 0px; }
+    .bonnet-4 { background-size: 550px auto; background-position: -10px -175px; }
+    .bonnet-5 { background-size: 580px auto; background-position: -180px -125px; }
+    .bonnet-6 { background-size: 650px auto; background-position: -450px -175px; }
 
     @keyframes gentleBob {
       0%, 100% { transform: translateY(0) rotate(-1deg); }
@@ -795,64 +806,9 @@
         <img src="images (1).jpg" alt="Cameron Clan Badge" class="clan-badge">
       </div>
 
-      <!-- Bonnet illustration - verbeterde versie -->
+      <!-- Bonnet from photo - random bij laden -->
       <div class="bonnet-container">
-        <svg class="bonnet-svg" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <!-- Tartan patroon voor bonnet -->
-            <pattern id="bonnetTartan" patternUnits="userSpaceOnUse" width="12" height="12">
-              <rect width="12" height="12" fill="#1A4D3E"/>
-              <rect x="0" y="5" width="12" height="2" fill="#8B1E3F"/>
-              <rect x="5" y="0" width="2" height="12" fill="#8B1E3F"/>
-              <rect x="0" y="10" width="12" height="1" fill="#C9A227" opacity="0.7"/>
-              <rect x="10" y="0" width="1" height="12" fill="#C9A227" opacity="0.7"/>
-            </pattern>
-            <!-- Gradient voor diepte -->
-            <linearGradient id="bonnetShade" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#2A5C4E"/>
-              <stop offset="50%" stop-color="#1A4D3E"/>
-              <stop offset="100%" stop-color="#0F3028"/>
-            </linearGradient>
-            <!-- Toorie gradient -->
-            <radialGradient id="toorieGrad" cx="30%" cy="30%">
-              <stop offset="0%" stop-color="#E8D060"/>
-              <stop offset="70%" stop-color="#C9A227"/>
-              <stop offset="100%" stop-color="#8B7020"/>
-            </radialGradient>
-          </defs>
-
-          <!-- Toorie (pompom) -->
-          <g class="toorie">
-            <circle cx="70" cy="15" r="12" fill="url(#toorieGrad)"/>
-            <circle cx="66" cy="12" r="2" fill="#F0DC82" opacity="0.6"/>
-            <circle cx="74" cy="18" r="1.5" fill="#F0DC82" opacity="0.4"/>
-          </g>
-
-          <!-- Main bonnet body -->
-          <g class="bonnet-body">
-            <path d="M20 55 Q30 25, 70 18 Q110 25, 120 55 L120 58 Q110 52, 70 50 Q30 52, 20 58 Z" fill="url(#bonnetShade)"/>
-            <path d="M20 55 Q30 25, 70 18 Q110 25, 120 55 L120 58 Q110 52, 70 50 Q30 52, 20 58 Z" fill="url(#bonnetTartan)" opacity="0.4"/>
-            <path d="M70 20 Q70 40, 70 50" stroke="#0F3028" stroke-width="1" stroke-dasharray="3 3" opacity="0.3"/>
-          </g>
-
-          <!-- Headband -->
-          <g class="headband">
-            <ellipse cx="70" cy="62" rx="55" ry="16" fill="none" stroke="#8B1E3F" stroke-width="8"/>
-            <ellipse cx="70" cy="59" rx="55" ry="16" fill="none" stroke="#C9A227" stroke-width="1"/>
-            <ellipse cx="70" cy="65" rx="55" ry="16" fill="none" stroke="#C9A227" stroke-width="1"/>
-          </g>
-
-          <!-- Clan badge -->
-          <g class="clan-badge-svg" transform="translate(22, 55)">
-            <circle cx="0" cy="0" r="10" fill="#C9A227"/>
-            <circle cx="0" cy="0" r="8" fill="#1A4D3E"/>
-            <path d="M0 -5 L2 0 L0 5 L-2 0 Z" fill="#C9A227" opacity="0.8"/>
-            <circle cx="0" cy="0" r="3" fill="#C9A227"/>
-          </g>
-
-          <!-- Highlight -->
-          <ellipse cx="50" cy="35" rx="15" ry="8" fill="white" opacity="0.06"/>
-        </svg>
+        <div class="bonnet-image" id="bonnetImage"></div>
       </div>
 
       <h1>Bonnet Weer</h1>
@@ -965,6 +921,15 @@
   </div>
 
   <script>
+    // Random bonnet selectie bij laden
+    function setRandomBonnet() {
+      const bonnetEl = document.getElementById('bonnetImage');
+      // Gewogen keuze: favorieten (3 en 6) hebben meer kans
+      const bonnetChoices = [1, 2, 3, 3, 3, 4, 5, 6, 6, 6];
+      const randomBonnet = bonnetChoices[Math.floor(Math.random() * bonnetChoices.length)];
+      bonnetEl.className = 'bonnet-image bonnet-' + randomBonnet;
+    }
+
     // Analyzing texts
     const analyzingTexts = [
       "De oudsten van Clan Cameron raadplegen...",
@@ -1280,6 +1245,7 @@ Check jouw Bonnet-weer op tijdvoorbonnet.nl!
 
     // Focus input on load
     window.addEventListener('load', () => {
+      setRandomBonnet();
       document.getElementById('locationInput').focus();
     });
   </script>
