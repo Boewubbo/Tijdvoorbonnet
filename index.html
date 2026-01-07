@@ -139,21 +139,12 @@
 
     .bonnet-image {
       width: 160px;
-      height: 120px;
-      background-image: url('unnamed.jpg');
-      background-repeat: no-repeat;
+      height: auto;
+      max-height: 140px;
+      object-fit: contain;
       filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
       animation: gentleBob 4s ease-in-out infinite;
-      margin: 0 auto;
     }
-
-    /* Bonnet positions in sprite - 6 bonnets */
-    .bonnet-1 { background-size: 580px auto; background-position: -15px -5px; }
-    .bonnet-2 { background-size: 580px auto; background-position: -185px -5px; }
-    .bonnet-3 { background-size: 650px auto; background-position: -480px 0px; }
-    .bonnet-4 { background-size: 550px auto; background-position: -10px -175px; }
-    .bonnet-5 { background-size: 580px auto; background-position: -180px -125px; }
-    .bonnet-6 { background-size: 650px auto; background-position: -450px -175px; }
 
     @keyframes gentleBob {
       0%, 100% { transform: translateY(0) rotate(-1deg); }
@@ -808,7 +799,7 @@
 
       <!-- Bonnet from photo - random bij laden -->
       <div class="bonnet-container">
-        <div class="bonnet-image" id="bonnetImage"></div>
+        <img class="bonnet-image" id="bonnetImage" src="bonnet1.png" alt="Cameron Bonnet">
       </div>
 
       <h1>Bonnet Weer</h1>
@@ -927,7 +918,7 @@
       // Gewogen keuze: favorieten (3 en 6) hebben meer kans
       const bonnetChoices = [1, 2, 3, 3, 3, 4, 5, 6, 6, 6];
       const randomBonnet = bonnetChoices[Math.floor(Math.random() * bonnetChoices.length)];
-      bonnetEl.className = 'bonnet-image bonnet-' + randomBonnet;
+      bonnetEl.src = 'bonnet' + randomBonnet + '.png';
     }
 
     // Analyzing texts
