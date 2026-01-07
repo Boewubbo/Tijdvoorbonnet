@@ -6,16 +6,29 @@
   <title>Bonnet Weer - Is het tijd voor je Tam o' Shanter?</title>
   <meta name="description" content="Check of het goed weer is om je Bonnet te dragen. Spoiler: het is ALTIJD Bonnet-weer!">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎩</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cameron-red: #8B0000;
-      --cameron-dark-red: #5C0000;
-      --cameron-green: #1B4D3E;
-      --cameron-dark-green: #0F2E25;
-      --gold: #D4AF37;
-      --cream: #F5F0E6;
-      --mist: rgba(255, 255, 255, 0.1);
+      /* Cameron kleuren */
+      --cameron-forest: #1A4D3E;
+      --cameron-navy: #1C2541;
+      --cameron-crimson: #8B1E3F;
+      --cameron-gold: #C9A227;
+      --cameron-amber: #D4A017;
+
+      /* Perkament tinten */
+      --parchment-light: #F5E6C8;
+      --parchment-mid: #E8D4A8;
+      --parchment-dark: #D4C4A0;
+
+      /* Inkt kleuren */
+      --ink-black: #2C2416;
+      --ink-brown: #4A3728;
+      --ink-faded: #6B5B4D;
+
+      /* Whisky-bar achtergrond */
+      --whisky-dark: #3D2914;
+      --whisky-warm: #8B4513;
     }
 
     * {
@@ -25,200 +38,252 @@
     }
 
     body {
-      font-family: 'Lora', Georgia, serif;
-      background: linear-gradient(180deg, #2C3E50 0%, #1a252f 50%, #0F1419 100%);
+      font-family: 'EB Garamond', Georgia, serif;
+      background:
+        radial-gradient(ellipse at center top, var(--whisky-warm) 0%, var(--whisky-dark) 50%, #1a0f08 100%);
       min-height: 100vh;
-      color: var(--cream);
+      color: var(--ink-black);
       overflow-x: hidden;
     }
 
-    /* Misty mountains background */
-    .background {
+    /* Tartan ribbons - subtiel */
+    .tartan-ribbon {
       position: fixed;
-      top: 0;
       left: 0;
       right: 0;
-      bottom: 0;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .mountain {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      opacity: 0.3;
-    }
-
-    .mountain-1 {
-      height: 40vh;
-      background: linear-gradient(135deg, #1B4D3E 0%, #0F2E25 100%);
-      clip-path: polygon(0% 100%, 15% 40%, 30% 70%, 50% 20%, 70% 60%, 85% 30%, 100% 100%);
-    }
-
-    .mountain-2 {
-      height: 30vh;
-      background: linear-gradient(135deg, #2a5c4e 0%, #1B4D3E 100%);
-      clip-path: polygon(0% 100%, 20% 50%, 40% 80%, 60% 40%, 80% 70%, 100% 50%, 100% 100%);
-      opacity: 0.5;
-    }
-
-    .mist {
-      position: absolute;
-      bottom: 20vh;
-      width: 200%;
-      height: 15vh;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-      animation: mistFlow 20s linear infinite;
-    }
-
-    @keyframes mistFlow {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0%); }
-    }
-
-    /* Tartan pattern overlay */
-    .tartan-border {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--cameron-red) 0px,
-        var(--cameron-red) 20px,
-        var(--cameron-dark-red) 20px,
-        var(--cameron-dark-red) 22px,
-        var(--cameron-green) 22px,
-        var(--cameron-green) 42px,
-        var(--cameron-dark-green) 42px,
-        var(--cameron-dark-green) 44px
-      );
+      height: 6px;
+      background: url('ctrv-cme-m_cameron_of_erracht_modern_reiver_tartan-front-72dpi-rgb.webp') repeat-x;
+      background-size: auto 100%;
       z-index: 100;
     }
 
-    .container {
+    .tartan-ribbon-top { top: 0; }
+    .tartan-ribbon-bottom { bottom: 0; }
+
+    /* Main app container */
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    /* Perkament kaart */
+    .parchment-card {
+      max-width: 550px;
+      width: 100%;
+      margin: 1rem auto;
+      padding: 2rem 2.5rem;
+      background:
+        linear-gradient(
+          180deg,
+          var(--parchment-light) 0%,
+          var(--parchment-mid) 50%,
+          var(--parchment-dark) 100%
+        );
+      border-radius: 8px;
       position: relative;
-      z-index: 1;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 2rem 1rem 4rem;
+      box-shadow:
+        inset 0 0 40px rgba(139, 90, 43, 0.12),
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 16px 48px rgba(0, 0, 0, 0.2);
+      animation: unfurlParchment 0.8s ease-out;
+    }
+
+    @keyframes unfurlParchment {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Decoratieve gouden rand */
+    .parchment-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 2px solid var(--cameron-gold);
+      border-radius: 4px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Clan badge */
+    .clan-badge-container {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .clan-badge {
+      width: 70px;
+      height: auto;
+      border-radius: 50%;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .clan-badge:hover {
+      transform: scale(1.1) rotate(5deg);
     }
 
     /* Bonnet SVG */
     .bonnet-container {
       text-align: center;
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
     }
 
     .bonnet-svg {
-      width: 120px;
-      height: 80px;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
-      animation: bonnetBob 3s ease-in-out infinite;
+      width: 140px;
+      height: 100px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
+      animation: gentleBob 4s ease-in-out infinite;
     }
 
-    @keyframes bonnetBob {
-      0%, 100% { transform: translateY(0) rotate(-2deg); }
-      50% { transform: translateY(-5px) rotate(2deg); }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1deg); }
     }
 
     h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 2.5rem;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
       text-align: center;
-      color: var(--gold);
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-      margin-bottom: 0.5rem;
+      color: var(--cameron-forest);
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.05em;
     }
 
     .subtitle {
       text-align: center;
+      font-family: 'EB Garamond', serif;
       font-style: italic;
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 2rem;
+      color: var(--ink-brown);
+      margin-bottom: 1rem;
       font-size: 1.1rem;
     }
 
     .motto {
       text-align: center;
-      font-size: 0.9rem;
-      color: var(--gold);
-      margin-bottom: 2rem;
-      font-style: italic;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      color: var(--cameron-crimson);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
     }
 
-    .motto::before, .motto::after {
-      content: '⚔️';
-      margin: 0 0.5rem;
+    /* Decoratieve divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cameron-gold), transparent);
+    }
+
+    .divider-icon {
+      color: var(--cameron-gold);
+      font-size: 1rem;
     }
 
     /* Input section */
     .input-section {
-      background: rgba(0,0,0,0.3);
-      border: 2px solid var(--cameron-green);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
+      background: rgba(255,255,255,0.4);
+      border: 2px solid var(--ink-brown);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      color: var(--ink-brown);
+      margin-bottom: 0.75rem;
+      display: block;
+      text-align: center;
+      letter-spacing: 0.05em;
     }
 
     .input-group {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
     input[type="text"] {
       flex: 1;
-      min-width: 200px;
-      padding: 1rem 1.25rem;
+      min-width: 180px;
+      padding: 0.875rem 1.25rem;
       font-size: 1.1rem;
-      font-family: 'Lora', serif;
-      border: 2px solid var(--cameron-green);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.95);
-      color: #333;
-      transition: all 0.3s ease;
+      font-family: 'EB Garamond', serif;
+      border: 2px solid var(--ink-brown);
+      border-radius: 4px;
+      background: linear-gradient(180deg, #fff 0%, var(--parchment-light) 100%);
+      color: var(--ink-black);
+      transition: all 0.25s ease;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.08);
     }
 
     input[type="text"]:focus {
       outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+      border-color: var(--cameron-gold);
+      box-shadow:
+        inset 0 2px 4px rgba(0,0,0,0.08),
+        0 0 0 3px rgba(201, 162, 39, 0.2);
     }
 
     input[type="text"]::placeholder {
-      color: #888;
+      color: var(--ink-faded);
       font-style: italic;
     }
 
     .check-button {
-      padding: 1rem 2rem;
-      font-size: 1.1rem;
+      padding: 0.875rem 1.75rem;
+      font-size: 1rem;
       font-family: 'Cinzel', serif;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--cameron-red) 0%, var(--cameron-dark-red) 100%);
-      color: white;
-      border: none;
-      border-radius: 8px;
+      font-weight: 600;
+      background: linear-gradient(180deg, #A52A4A 0%, var(--cameron-crimson) 50%, #6B1530 100%);
+      color: var(--parchment-light);
+      border: 3px solid var(--cameron-gold);
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.1em;
+      box-shadow:
+        0 4px 0 var(--whisky-dark),
+        0 6px 12px rgba(0,0,0,0.25);
     }
 
     .check-button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+      box-shadow:
+        0 6px 0 var(--whisky-dark),
+        0 8px 16px rgba(0,0,0,0.3);
     }
 
     .check-button:active {
-      transform: translateY(0);
+      transform: translateY(2px);
+      box-shadow:
+        0 2px 0 var(--whisky-dark),
+        0 3px 8px rgba(0,0,0,0.25);
     }
 
     .check-button:disabled {
-      opacity: 0.7;
+      opacity: 0.6;
       cursor: not-allowed;
       transform: none;
     }
@@ -227,7 +292,7 @@
     .analyzing-section {
       display: none;
       text-align: center;
-      padding: 2rem;
+      padding: 2rem 1rem;
     }
 
     .analyzing-section.active {
@@ -235,13 +300,13 @@
     }
 
     .analyzing-spinner {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 1.5rem;
-      border: 4px solid rgba(255,255,255,0.2);
-      border-top-color: var(--gold);
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--parchment-dark);
+      border-top-color: var(--cameron-gold);
       border-radius: 50%;
-      animation: spin 1s linear infinite;
+      animation: spin 1.5s linear infinite;
     }
 
     @keyframes spin {
@@ -249,11 +314,11 @@
     }
 
     .analyzing-text {
+      font-family: 'Sorts Mill Goudy', serif;
       font-style: italic;
-      color: var(--gold);
+      color: var(--ink-brown);
       font-size: 1.1rem;
       min-height: 1.5em;
-      transition: opacity 0.3s ease;
     }
 
     /* Results section */
@@ -263,10 +328,10 @@
 
     .results-section.active {
       display: block;
-      animation: fadeInUp 0.6s ease;
+      animation: revealResults 0.6s ease-out;
     }
 
-    @keyframes fadeInUp {
+    @keyframes revealResults {
       from {
         opacity: 0;
         transform: translateY(20px);
@@ -279,19 +344,48 @@
 
     /* Weather card */
     .weather-card {
-      background: rgba(0,0,0,0.4);
-      border: 2px solid var(--cameron-green);
-      border-radius: 12px;
-      padding: 1.5rem;
+      background: rgba(255,255,255,0.5);
+      border: 2px solid var(--ink-brown);
+      border-radius: 8px;
+      padding: 0;
       margin-bottom: 1.5rem;
       text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decoratieve hoeken */
+    .weather-card::before,
+    .weather-card::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--cameron-gold);
+    }
+
+    .weather-card::before {
+      top: 4px;
+      left: 4px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .weather-card::after {
+      bottom: 4px;
+      right: 4px;
+      border-left: none;
+      border-top: none;
     }
 
     .weather-location {
       font-family: 'Cinzel', serif;
-      font-size: 1.3rem;
-      color: var(--gold);
-      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      color: var(--parchment-light);
+      padding: 0.75rem 1rem;
+      background: var(--cameron-forest);
+      border-bottom: 2px solid var(--cameron-gold);
+      letter-spacing: 0.05em;
     }
 
     .weather-main {
@@ -299,121 +393,238 @@
       justify-content: center;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1rem;
+      padding: 1rem;
     }
 
     .weather-icon {
-      font-size: 3rem;
+      font-size: 2.5rem;
     }
 
     .weather-temp {
-      font-size: 2.5rem;
+      font-family: 'Cinzel', serif;
+      font-size: 2.25rem;
       font-weight: 600;
+      color: var(--ink-black);
     }
 
     .weather-details {
       display: flex;
       justify-content: center;
-      gap: 2rem;
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.8);
+      gap: 1.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--ink-brown);
+      border-top: 1px solid var(--parchment-dark);
+      background: rgba(255,255,255,0.3);
     }
 
     .weather-detail {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.3rem;
     }
 
-    /* Verdict */
+    /* Verdict text card */
     .verdict-card {
-      background: linear-gradient(135deg, var(--cameron-green) 0%, var(--cameron-dark-green) 100%);
-      border: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--cameron-forest) 0%, #0F3028 100%);
+      border: 2px solid var(--cameron-gold);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
       text-align: center;
     }
 
     .verdict-text {
-      font-size: 1.2rem;
+      font-family: 'EB Garamond', serif;
+      font-size: 1.1rem;
       line-height: 1.6;
-      margin-bottom: 0.5rem;
+      color: var(--parchment-light);
     }
 
-    /* Main verdict banner */
+    /* Main verdict banner - proclamatie stijl */
     .main-verdict {
-      background: linear-gradient(135deg, var(--gold) 0%, #B8960C 100%);
-      border-radius: 12px;
-      padding: 2rem;
+      background: linear-gradient(180deg, var(--cameron-gold) 0%, var(--cameron-amber) 50%, #B8860B 100%);
+      border: 4px double var(--whisky-dark);
+      padding: 1.5rem 2rem;
       text-align: center;
       margin-bottom: 1.5rem;
       position: relative;
-      overflow: hidden;
+      box-shadow:
+        0 4px 12px rgba(0,0,0,0.2),
+        inset 0 2px 0 rgba(255,255,255,0.3);
     }
 
     .main-verdict h2 {
       font-family: 'Cinzel', serif;
-      font-size: 2rem;
-      color: var(--cameron-dark-red);
-      text-shadow: 1px 1px 0 rgba(255,255,255,0.3);
-      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+      color: var(--whisky-dark);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.1em;
     }
 
     .verdict-ja {
-      font-family: 'Cinzel', serif;
-      font-size: 4rem;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.5rem, 10vw, 4rem);
       font-weight: 700;
-      color: var(--cameron-dark-green);
-      text-shadow: 2px 2px 0 rgba(255,255,255,0.3);
-      animation: pulse 2s ease-in-out infinite;
+      color: var(--cameron-forest);
+      text-shadow:
+        2px 2px 0 rgba(255,255,255,0.4),
+        -1px -1px 0 var(--whisky-dark);
+      animation: stampReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+    @keyframes stampReveal {
+      0% {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+      60% {
+        transform: scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
-    /* Confetti */
+    /* Decoratieve vlaggetjes */
+    .main-verdict::before,
+    .main-verdict::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 30px;
+      background: var(--cameron-crimson);
+      transform: translateY(-50%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    }
+
+    .main-verdict::before { left: -10px; }
+    .main-verdict::after { right: -10px; }
+
+    /* Bob Overlay - fullscreen */
+    .bob-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .bob-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .bob-content {
+      text-align: center;
+      animation: bobZoomIn 0.5s ease-out;
+    }
+
+    @keyframes bobZoomIn {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .bob-video {
+      width: 90vw;
+      max-width: 500px;
+      max-height: 70vh;
+      border-radius: 16px;
+      border: 4px solid var(--cameron-gold);
+      box-shadow: 0 0 60px rgba(201, 162, 39, 0.4);
+    }
+
+    .bob-caption {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      color: var(--cameron-gold);
+      margin-top: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      animation: captionPulse 0.5s ease-out 0.3s both;
+    }
+
+    @keyframes captionPulse {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Confetti/celebration */
     .confetti {
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       opacity: 0;
     }
 
     .confetti.active {
-      animation: confettiFall 3s ease-out forwards;
+      animation: gentleFall 3s ease-out forwards;
     }
 
-    @keyframes confettiFall {
+    @keyframes gentleFall {
       0% {
         opacity: 1;
-        transform: translateY(-100%) rotate(0deg);
+        transform: translateY(-50px) rotate(0deg);
       }
       100% {
         opacity: 0;
-        transform: translateY(400%) rotate(720deg);
+        transform: translateY(150px) rotate(360deg);
       }
     }
 
-    /* Burns quote */
+    /* Burns quote - vintage stijl */
     .burns-quote {
-      background: rgba(0,0,0,0.3);
-      border-left: 4px solid var(--gold);
-      border-radius: 0 8px 8px 0;
-      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, rgba(92, 64, 51, 0.08) 0%, rgba(92, 64, 51, 0.04) 100%);
+      border: none;
+      border-left: 4px solid var(--cameron-crimson);
+      border-right: 4px solid var(--cameron-crimson);
+      padding: 1.25rem 1.5rem;
       margin-bottom: 1.5rem;
-      font-style: italic;
+      position: relative;
+    }
+
+    .burns-quote::before {
+      content: '\201C';
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 3.5rem;
+      color: var(--cameron-gold);
+      opacity: 0.4;
+      position: absolute;
+      top: -0.25rem;
+      left: 0.5rem;
+      line-height: 1;
     }
 
     .burns-quote p {
+      font-family: 'Sorts Mill Goudy', serif;
+      font-style: italic;
+      color: var(--ink-brown);
       margin-bottom: 0.5rem;
-      line-height: 1.6;
+      line-height: 1.7;
+      padding-left: 1.5rem;
     }
 
     .burns-author {
-      color: var(--gold);
+      font-family: 'EB Garamond', serif;
+      font-style: normal;
+      color: var(--ink-faded);
       font-size: 0.9rem;
       text-align: right;
     }
@@ -421,27 +632,22 @@
     /* Days counter */
     .days-counter {
       text-align: center;
-      padding: 1rem;
-      background: rgba(0,0,0,0.2);
-      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      background: rgba(255,255,255,0.3);
+      border-radius: 6px;
       margin-bottom: 1.5rem;
     }
 
     .days-counter p {
+      font-family: 'EB Garamond', serif;
+      color: var(--ink-brown);
       font-size: 0.95rem;
-      color: rgba(255,255,255,0.8);
     }
 
     .infinity {
-      font-size: 2rem;
-      color: var(--gold);
+      font-size: 1.75rem;
+      color: var(--cameron-gold);
       display: inline-block;
-      animation: infinityPulse 2s ease-in-out infinite;
-    }
-
-    @keyframes infinityPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
     }
 
     /* Share button */
@@ -451,29 +657,31 @@
       justify-content: center;
       gap: 0.5rem;
       width: 100%;
-      padding: 1rem;
-      font-size: 1rem;
-      font-family: 'Lora', serif;
-      background: var(--cameron-green);
-      color: white;
-      border: 2px solid var(--gold);
-      border-radius: 8px;
+      padding: 0.875rem;
+      font-size: 0.95rem;
+      font-family: 'Cinzel', serif;
+      background: var(--cameron-forest);
+      color: var(--parchment-light);
+      border: 2px solid var(--cameron-gold);
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
+      letter-spacing: 0.05em;
     }
 
     .share-button:hover {
-      background: var(--cameron-dark-green);
+      background: #0F3028;
       transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
 
     /* Easter egg */
     .easter-egg {
       display: none;
-      background: linear-gradient(135deg, #666 0%, #444 100%);
-      border: 2px solid #888;
-      border-radius: 12px;
-      padding: 2rem;
+      background: linear-gradient(135deg, var(--parchment-mid) 0%, var(--parchment-dark) 100%);
+      border: 2px solid var(--ink-brown);
+      border-radius: 8px;
+      padding: 1.5rem;
       text-align: center;
       margin-bottom: 1.5rem;
     }
@@ -490,25 +698,27 @@
     }
 
     .easter-egg-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
     }
 
     .easter-egg-text {
-      font-size: 1.2rem;
-      color: #ccc;
+      font-family: 'EB Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ink-brown);
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding: 2rem 1rem;
-      color: rgba(255,255,255,0.5);
+      padding: 1.5rem 1rem;
+      color: var(--parchment-dark);
       font-size: 0.85rem;
+      font-family: 'EB Garamond', serif;
     }
 
     footer a {
-      color: var(--gold);
+      color: var(--cameron-gold);
       text-decoration: none;
     }
 
@@ -517,20 +727,20 @@
     }
 
     .cameron-credit {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 0.75rem;
+      opacity: 0.8;
     }
 
     /* Error message */
     .error-message {
       display: none;
-      background: rgba(139, 0, 0, 0.3);
-      border: 2px solid var(--cameron-red);
-      border-radius: 8px;
+      background: rgba(139, 30, 63, 0.15);
+      border: 2px solid var(--cameron-crimson);
+      border-radius: 6px;
       padding: 1rem;
       text-align: center;
       margin-bottom: 1rem;
+      color: var(--ink-brown);
     }
 
     .error-message.active {
@@ -539,12 +749,9 @@
 
     /* Responsive */
     @media (max-width: 480px) {
-      h1 {
-        font-size: 1.8rem;
-      }
-
-      .verdict-ja {
-        font-size: 3rem;
+      .parchment-card {
+        padding: 1.5rem 1.25rem;
+        margin: 0.5rem;
       }
 
       .input-group {
@@ -559,160 +766,203 @@
         flex-direction: column;
         gap: 0.5rem;
       }
+
+      .main-verdict::before,
+      .main-verdict::after {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="tartan-border"></div>
-
-  <div class="background">
-    <div class="mountain mountain-2"></div>
-    <div class="mountain mountain-1"></div>
-    <div class="mist"></div>
+  <!-- Bob Overlay -->
+  <div class="bob-overlay" id="bobOverlay">
+    <div class="bob-content">
+      <video id="bonnetVideo" class="bob-video" muted playsinline>
+        <source src="WhatsApp Video 2026-01-07 at 19.01.32.mp4" type="video/mp4">
+      </video>
+      <p class="bob-caption">Bob keurt het goed!</p>
+    </div>
   </div>
 
-  <div class="container">
-    <!-- Bonnet illustration -->
-    <div class="bonnet-container">
-      <svg class="bonnet-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Toorie (pompom) -->
-        <circle cx="60" cy="12" r="10" fill="#D4AF37"/>
-        <circle cx="57" cy="10" r="2" fill="#B8960C"/>
-        <circle cx="63" cy="14" r="1.5" fill="#E8C547"/>
+  <div class="tartan-ribbon tartan-ribbon-top"></div>
+  <div class="tartan-ribbon tartan-ribbon-bottom"></div>
 
-        <!-- Main bonnet body -->
-        <ellipse cx="60" cy="45" rx="55" ry="25" fill="#1B4D3E"/>
-        <ellipse cx="60" cy="45" rx="55" ry="25" fill="url(#tartanPattern)" opacity="0.3"/>
+  <div class="app-container">
+    <div class="parchment-card">
+      <!-- Clan Badge -->
+      <div class="clan-badge-container">
+        <img src="images (1).jpg" alt="Cameron Clan Badge" class="clan-badge">
+      </div>
 
-        <!-- Bonnet crown/dome -->
-        <path d="M15 45 Q20 20, 60 15 Q100 20, 105 45" fill="#2a5c4e"/>
-        <path d="M20 45 Q25 25, 60 20 Q95 25, 100 45" fill="#1B4D3E"/>
+      <!-- Bonnet illustration - verbeterde versie -->
+      <div class="bonnet-container">
+        <svg class="bonnet-svg" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Tartan patroon voor bonnet -->
+            <pattern id="bonnetTartan" patternUnits="userSpaceOnUse" width="12" height="12">
+              <rect width="12" height="12" fill="#1A4D3E"/>
+              <rect x="0" y="5" width="12" height="2" fill="#8B1E3F"/>
+              <rect x="5" y="0" width="2" height="12" fill="#8B1E3F"/>
+              <rect x="0" y="10" width="12" height="1" fill="#C9A227" opacity="0.7"/>
+              <rect x="10" y="0" width="1" height="12" fill="#C9A227" opacity="0.7"/>
+            </pattern>
+            <!-- Gradient voor diepte -->
+            <linearGradient id="bonnetShade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2A5C4E"/>
+              <stop offset="50%" stop-color="#1A4D3E"/>
+              <stop offset="100%" stop-color="#0F3028"/>
+            </linearGradient>
+            <!-- Toorie gradient -->
+            <radialGradient id="toorieGrad" cx="30%" cy="30%">
+              <stop offset="0%" stop-color="#E8D060"/>
+              <stop offset="70%" stop-color="#C9A227"/>
+              <stop offset="100%" stop-color="#8B7020"/>
+            </radialGradient>
+          </defs>
 
-        <!-- Headband -->
-        <ellipse cx="60" cy="50" rx="52" ry="18" fill="none" stroke="#8B0000" stroke-width="6"/>
-        <ellipse cx="60" cy="50" rx="52" ry="18" fill="none" stroke="#5C0000" stroke-width="2" stroke-dasharray="4 8"/>
+          <!-- Toorie (pompom) -->
+          <g class="toorie">
+            <circle cx="70" cy="15" r="12" fill="url(#toorieGrad)"/>
+            <circle cx="66" cy="12" r="2" fill="#F0DC82" opacity="0.6"/>
+            <circle cx="74" cy="18" r="1.5" fill="#F0DC82" opacity="0.4"/>
+          </g>
 
-        <!-- Clan badge (simplified) -->
-        <circle cx="25" cy="50" r="8" fill="#D4AF37"/>
-        <circle cx="25" cy="50" r="5" fill="#1B4D3E"/>
+          <!-- Main bonnet body -->
+          <g class="bonnet-body">
+            <path d="M20 55 Q30 25, 70 18 Q110 25, 120 55 L120 58 Q110 52, 70 50 Q30 52, 20 58 Z" fill="url(#bonnetShade)"/>
+            <path d="M20 55 Q30 25, 70 18 Q110 25, 120 55 L120 58 Q110 52, 70 50 Q30 52, 20 58 Z" fill="url(#bonnetTartan)" opacity="0.4"/>
+            <path d="M70 20 Q70 40, 70 50" stroke="#0F3028" stroke-width="1" stroke-dasharray="3 3" opacity="0.3"/>
+          </g>
 
-        <!-- Pattern definition -->
-        <defs>
-          <pattern id="tartanPattern" patternUnits="userSpaceOnUse" width="20" height="20">
-            <rect width="20" height="20" fill="#1B4D3E"/>
-            <line x1="0" y1="10" x2="20" y2="10" stroke="#8B0000" stroke-width="2"/>
-            <line x1="10" y1="0" x2="10" y2="20" stroke="#8B0000" stroke-width="2"/>
-          </pattern>
-        </defs>
-      </svg>
-    </div>
+          <!-- Headband -->
+          <g class="headband">
+            <ellipse cx="70" cy="62" rx="55" ry="16" fill="none" stroke="#8B1E3F" stroke-width="8"/>
+            <ellipse cx="70" cy="59" rx="55" ry="16" fill="none" stroke="#C9A227" stroke-width="1"/>
+            <ellipse cx="70" cy="65" rx="55" ry="16" fill="none" stroke="#C9A227" stroke-width="1"/>
+          </g>
 
-    <h1>Bonnet Weer</h1>
-    <p class="subtitle">Is het tijd voor je Tam o' Shanter?</p>
-    <p class="motto">Aonaibh ri chéile — Verenig u!</p>
+          <!-- Clan badge -->
+          <g class="clan-badge-svg" transform="translate(22, 55)">
+            <circle cx="0" cy="0" r="10" fill="#C9A227"/>
+            <circle cx="0" cy="0" r="8" fill="#1A4D3E"/>
+            <path d="M0 -5 L2 0 L0 5 L-2 0 Z" fill="#C9A227" opacity="0.8"/>
+            <circle cx="0" cy="0" r="3" fill="#C9A227"/>
+          </g>
 
-    <!-- Input section -->
-    <div class="input-section">
-      <div class="input-group">
-        <input
-          type="text"
-          id="locationInput"
-          placeholder="Voer je locatie in, mannie..."
-          autocomplete="off"
-        >
-        <button class="check-button" id="checkButton" onclick="checkBonnetWeer()">
-          Check!
+          <!-- Highlight -->
+          <ellipse cx="50" cy="35" rx="15" ry="8" fill="white" opacity="0.06"/>
+        </svg>
+      </div>
+
+      <h1>Bonnet Weer</h1>
+      <p class="subtitle">Is het tijd voor je Tam o' Shanter?</p>
+      <p class="motto">AONAIBH RI CHÉILE</p>
+
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <!-- Input section -->
+      <div class="input-section">
+        <label class="input-label">Voer uw locatie in</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="locationInput"
+            placeholder="Edinburgh, Haarlem, Amsterdam..."
+            autocomplete="off"
+          >
+          <button class="check-button" id="checkButton" onclick="checkBonnetWeer()">
+            Check
+          </button>
+        </div>
+      </div>
+
+      <!-- Error message -->
+      <div class="error-message" id="errorMessage">
+        <p>Och nee! We konden het weer niet vinden. Probeer een andere locatie.</p>
+      </div>
+
+      <!-- Analyzing section -->
+      <div class="analyzing-section" id="analyzingSection">
+        <div class="analyzing-spinner"></div>
+        <p class="analyzing-text" id="analyzingText"></p>
+      </div>
+
+      <!-- Easter egg for England -->
+      <div class="easter-egg" id="easterEgg">
+        <div class="easter-egg-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿 ✗</div>
+        <p class="easter-egg-text">
+          Och... Bonnet niet aanbevolen ten zuiden van de grens!<br>
+          <small style="opacity: 0.7; margin-top: 0.5rem; display: block;">
+            (Maar stiekem draagt een echte Cameron 'm toch overal)
+          </small>
+        </p>
+      </div>
+
+      <!-- Results section -->
+      <div class="results-section" id="resultsSection">
+        <!-- Weather card -->
+        <div class="weather-card">
+          <p class="weather-location" id="weatherLocation">-</p>
+          <div class="weather-main">
+            <span class="weather-icon" id="weatherIcon">☀️</span>
+            <span class="weather-temp" id="weatherTemp">--°C</span>
+          </div>
+          <div class="weather-details">
+            <span class="weather-detail">
+              <span>💨</span>
+              <span id="weatherWind">-- km/u</span>
+            </span>
+            <span class="weather-detail">
+              <span>💧</span>
+              <span id="weatherHumidity">--%</span>
+            </span>
+            <span class="weather-detail" id="weatherConditionContainer">
+              <span id="weatherCondition">--</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Main verdict banner -->
+        <div class="main-verdict" id="mainVerdict">
+          <h2>BONNET WEER:</h2>
+          <div class="verdict-ja">JA!</div>
+        </div>
+
+        <!-- Verdict -->
+        <div class="verdict-card">
+          <p class="verdict-text" id="verdictText">-</p>
+        </div>
+
+        <!-- Burns quote -->
+        <div class="burns-quote">
+          <p id="burnsQuote">-</p>
+          <p class="burns-author">— Robert Burns</p>
+        </div>
+
+        <!-- Days counter -->
+        <div class="days-counter">
+          <p>Dagen sinds het <strong>geen</strong> Bonnet-weer was: <span class="infinity">∞</span></p>
+        </div>
+
+        <!-- Share button -->
+        <button class="share-button" onclick="shareResult()">
+          <span>🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+          <span>Deel dit Bonnet-weer</span>
         </button>
       </div>
     </div>
 
-    <!-- Error message -->
-    <div class="error-message" id="errorMessage">
-      <p>Och nee! We konden het weer niet vinden. Probeer een andere locatie, aye?</p>
-    </div>
-
-    <!-- Analyzing section -->
-    <div class="analyzing-section" id="analyzingSection">
-      <div class="analyzing-spinner"></div>
-      <p class="analyzing-text" id="analyzingText"></p>
-    </div>
-
-    <!-- Easter egg for England -->
-    <div class="easter-egg" id="easterEgg">
-      <div class="easter-egg-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿➡️🚫</div>
-      <p class="easter-egg-text">
-        Och... Bonnet niet aanbevolen ten zuiden van de grens! 😉<br>
-        <small style="color: #999; margin-top: 0.5rem; display: block;">
-          (Maar stiekem draagt een echte Cameron 'm toch overal)
-        </small>
+    <footer>
+      <p>
+        Gemaakt met 💚 voor<br>
+        <a href="https://www.camerons-duinzwervers.nl" target="_blank">Camerons-Duinzwervers Haarlem</a>
       </p>
-    </div>
-
-    <!-- Results section -->
-    <div class="results-section" id="resultsSection">
-      <!-- Weather card -->
-      <div class="weather-card">
-        <p class="weather-location" id="weatherLocation">-</p>
-        <div class="weather-main">
-          <span class="weather-icon" id="weatherIcon">☀️</span>
-          <span class="weather-temp" id="weatherTemp">--°C</span>
-        </div>
-        <div class="weather-details">
-          <span class="weather-detail">
-            <span>💨</span>
-            <span id="weatherWind">-- km/u</span>
-          </span>
-          <span class="weather-detail">
-            <span>💧</span>
-            <span id="weatherHumidity">--%</span>
-          </span>
-          <span class="weather-detail" id="weatherConditionContainer">
-            <span id="weatherCondition">--</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- Verdict -->
-      <div class="verdict-card">
-        <p class="verdict-text" id="verdictText">-</p>
-      </div>
-
-      <!-- Main verdict banner -->
-      <div class="main-verdict" id="mainVerdict">
-        <h2>BONNET WEER:</h2>
-        <div class="verdict-ja">JA!</div>
-        <!-- Confetti will be added here -->
-      </div>
-
-      <!-- Burns quote -->
-      <div class="burns-quote">
-        <p id="burnsQuote">-</p>
-        <p class="burns-author">— Robert Burns</p>
-      </div>
-
-      <!-- Days counter -->
-      <div class="days-counter">
-        <p>Dagen sinds het <strong>GEEN</strong> Bonnet-weer was:</p>
-        <span class="infinity">∞</span>
-      </div>
-
-      <!-- Share button -->
-      <button class="share-button" onclick="shareResult()">
-        <span>🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
-        <span>Deel dit Bonnet-weer!</span>
-      </button>
-    </div>
+      <p class="cameron-credit">
+        De Tam o' Shanter: gedragen met trots sinds 1790
+      </p>
+    </footer>
   </div>
-
-  <footer>
-    <p>
-      Gemaakt met 💚 en een vleugje Schotse mist<br>
-      <a href="https://www.camerons-duinzwervers.nl" target="_blank">Camerons-Duinzwervers Haarlem</a>
-    </p>
-    <p class="cameron-credit">
-      De Tam o' Shanter: gedragen met trots sinds 1790 🏴󠁧󠁢󠁳󠁣󠁴󠁿
-    </p>
-  </footer>
 
   <script>
     // Analyzing texts
@@ -917,11 +1167,8 @@
         document.getElementById('verdictText').textContent = verdict;
         document.getElementById('burnsQuote').textContent = `"${burnsQuote}"`;
 
-        // Show results with animation
-        document.getElementById('resultsSection').classList.add('active');
-
-        // Trigger confetti
-        createConfetti();
+        // Show Bob first, then results
+        showBobThenResults();
 
       } catch (error) {
         console.error('Error:', error);
@@ -937,6 +1184,26 @@
       document.getElementById('analyzingSection').classList.remove('active');
       document.getElementById('errorMessage').classList.remove('active');
       document.getElementById('easterEgg').classList.add('active');
+    }
+
+    function showBobThenResults() {
+      const overlay = document.getElementById('bobOverlay');
+      const video = document.getElementById('bonnetVideo');
+
+      // Show Bob overlay
+      overlay.classList.add('active');
+      video.currentTime = 0;
+      video.play();
+
+      // After 3 seconds, hide Bob and show results
+      setTimeout(() => {
+        video.pause();
+        overlay.classList.remove('active');
+
+        // Now show the actual results
+        document.getElementById('resultsSection').classList.add('active');
+        createConfetti();
+      }, 3000);
     }
 
     function createConfetti() {
