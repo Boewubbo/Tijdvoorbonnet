@@ -1,0 +1,159 @@
+@font-face {
+  font-family: "Uncial Antiqua";
+  src: url(assets/uncial.ttf) format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --night: #10221e;
+  --ink: #f4ecd8;
+  --gold: #e6bf78;
+  --quiet: #d3d5c6;
+  --width: min(91%, 81rem);
+  font-family: "Uncial Antiqua", Georgia, serif;
+  font-synthesis: none;
+  background: var(--night);
+  color: var(--ink);
+}
+* {box-sizing: border-box}
+body, figure, h1, h2, p, fieldset {margin: 0}
+body {font: inherit; line-height: 1.55}
+button, input, summary {font: inherit}
+button {border: 0; background: transparent; padding: 0; cursor: pointer; color: inherit; touch-action: manipulation}
+a {color: inherit; text-decoration: none}
+button, a, summary, input { -webkit-tap-highlight-color: transparent}
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {outline: 2px solid #ffdc97; outline-offset: 4px; border-radius: 2px}
+[hidden] {display: none !important}
+.sr {clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap}
+.woodland {isolation: isolate; position: relative; min-height: 100svh; background: var(--night); display: flex; flex-direction: column}
+.woodland::before {
+  content: ""; pointer-events: none; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(47rem,100svh,64rem);
+  background: linear-gradient(0deg,var(--night) 0%,transparent 34%),linear-gradient(90deg,#0916129c,transparent 58%),linear-gradient(180deg,#07181368,transparent 25%),url(assets/avondbos.webp) center 44% / cover no-repeat;
+}
+.mast, main, footer {width: var(--width); margin-inline: auto}
+.mast {position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; min-height: 5rem}
+.club, .wardrobe summary {display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; font-size: clamp(.85rem,1.3vw,1.1rem); text-shadow: 0 1px 5px #071410}
+.club img {width: 2.5rem; height: 2.5rem; object-fit: contain; transform: rotate(-12deg)}
+.wardrobe summary, #poetry summary {list-style: none; cursor: pointer}
+summary::-webkit-details-marker {display: none}
+.wardrobe summary::after, #poetry summary::after {content:""; width:.42rem; height:.42rem; border-right:1.5px solid var(--gold); border-bottom:1.5px solid var(--gold); transform:translateY(-2px) rotate(45deg); display:inline-block}
+details[open] > summary::after {transform:translateY(2px) rotate(225deg) !important}
+.wardrobe summary {white-space:nowrap}
+.mast:has(.wardrobe[open]) {padding-bottom:6.4rem}
+.wardrobe fieldset {position:absolute; bottom:.45rem; right:0; border:0; padding:.3rem 0; text-shadow:0 1px 5px #071410}
+.wardrobe[open] .hats {isolation:isolate; position:relative}
+.wardrobe[open] .hats::before {content:"";position:absolute;z-index:-1;inset:-.5rem -1.5rem;background:radial-gradient(ellipse,#0c201de6 10%,transparent 73%);pointer-events:none}
+.hats {display:flex; gap:.75rem}
+.hats button {display:grid; justify-items:center; min-width:4rem; font-size:.875rem; padding:.2rem .25rem .4rem; color:var(--quiet); border-bottom:2px solid transparent}
+.hats img {width:3.2rem; height:2.55rem; object-fit:contain}
+.hats [aria-pressed=true] {color:var(--gold); border-color:currentColor}
+main {flex:1}
+#scene {position:relative; isolation:isolate; display:grid; grid-template-columns: minmax(0, .83fr) minmax(0,1.45fr); grid-template-areas:"intro visual" "choices visual" "lookup visual"; align-content:center; min-height:clamp(34rem,calc(92svh - 6.5rem),53rem); padding-block:2rem 3.5rem}
+.intro {grid-area:intro; position:relative; z-index:1; align-self:end}
+h1 {font-weight:400; line-height:1.03; text-shadow:0 3px 22px #09181380}
+h1 span, h1 em {display:block}
+h1 span {font-size:clamp(2.4rem,4.7vw,5.25rem)}
+h1 em {font-style:normal; color:var(--gold); font-size:clamp(4rem,7.9vw,8.5rem); letter-spacing:-.04em}
+.theatre {grid-area:visual; position:relative; align-self:center; min-width:0; margin-left:-3%; margin-right:-3%; isolation:isolate}
+.frame {position:relative; aspect-ratio:5/4; width:100%; overflow:hidden; touch-action:pan-y;
+  mask-image:linear-gradient(to right,transparent 0%,#000 13%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 6%,#000 78%,transparent 100%);
+  mask-composite:intersect;
+}
+#portrait, #film {position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none}
+#stage[data-aspect="4:3"] {aspect-ratio:4/3}
+#film {z-index:1}
+.particles {position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden}
+.particle {position:absolute; left:var(--x); top:-12%; opacity:0; animation-duration:var(--time); animation-delay:var(--delay); animation-iteration-count:infinite; animation-timing-function:linear}
+.leaf {width:9px;height:4px;background:#d3a443;border-radius:0 85%;animation-name:blow}
+.rain,.snow {width:1px;height:14px;background:#cbe1df;animation-name:fall}
+.snow,.mote {width:4px;height:4px;border-radius:50%}
+.mote {background:#ffe5a0;animation-name:float}
+@keyframes fall {15%{opacity:.55}to{opacity:.2;transform:translate(-45px, min(80vw,680px))}}
+@keyframes blow {0%{left:-8%;top:var(--x)}20%{opacity:.8}100%{left:108%;top:calc(var(--x) - 13%);transform:rotate(320deg)}}
+@keyframes float {0%{top:80%}50%{opacity:.6}100%{top:15%;transform:translateX(20px)}}
+figcaption {position:absolute; z-index:3; left:10%; right:6%; bottom:2%; display:flex; align-items:center; justify-content:space-between; gap:.6rem; text-shadow:0 1px 5px #08130f,0 1px 14px #08130f; font-size:.9rem}
+#sceneLabel {max-width:65%; text-wrap:pretty}
+.filmknoppen {display:inline-flex; align-items:center; margin-left:auto; flex-shrink:0}
+.filmknoppen button {display:inline-flex; justify-content:center; align-items:center; gap:.35rem; min-width:44px; min-height:44px; color:var(--ink); font-size:.82rem}
+.filmknoppen svg {width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 2px #07100e)}
+.filmknoppen .play-icon, #replay span {display:none}
+#replay[data-ready="true"] span,#replay[data-ready="true"] .play-icon,#pauseFilm[data-paused="true"] .play-icon {display:inline}
+#replay[data-ready="true"] .replay-icon,#pauseFilm[data-paused="true"] .pause-icon {display:none}
+.choices {grid-area:choices; align-self:start; justify-self:start; display:flex; gap:clamp(.65rem,1.8vw,2rem); margin:1.55rem 0 1.1rem}
+.choices button {display:flex;align-items:center;gap:.45rem;min-height:44px;position:relative;font-size:clamp(1rem,1.45vw,1.35rem);text-shadow:0 1px 7px #071510}
+.choices svg {width:1.5em;height:1.4em;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.choices [aria-pressed=true] {color:var(--gold)}
+.choices [aria-pressed=true]::after {content:"";position:absolute;bottom:.12rem;left:2em;right:0;height:1px;background:var(--gold)}
+.lookup {grid-area:lookup; align-self:start; max-width:22rem; padding-bottom:.4rem}
+.lookup label {display:block; font-size:clamp(1.05rem,1.7vw,1.45rem);margin-bottom:.4rem}
+.search {display:flex;align-items:baseline;gap:.5rem;border-bottom:1px solid #d4b273aa;background:transparent}
+.search input {background:none;border:0;color:var(--ink);min-width:0;width:100%;padding:.55rem .1rem;min-height:44px;font-size:1rem}
+.search input::placeholder {color:#ced1c4;opacity:1}
+.search button {white-space:nowrap;min-height:44px;color:var(--gold);padding: .25rem}
+#status,#shareStatus {font-size:.875rem;max-width:42ch}
+#status:not(:empty),#shareStatus:not(:empty) {margin-top:.7rem}
+#result {position:relative; max-width:46rem; margin:0 auto; text-align:center; padding:1.75rem 0 3rem}
+#where,#measure {color:var(--quiet);font-size:.92rem}
+h2 {font-size:clamp(2rem,4.3vw,3.8rem);line-height:1.2;font-weight:400;color:var(--gold);margin:.55rem 0}
+#line {font-size:clamp(1.1rem,2vw,1.4rem);text-wrap:balance;margin:.4rem auto .7rem}
+.afterword {display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.5rem;margin-top:.7rem;color:var(--gold)}
+#share,#poetry summary {display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-size:.92rem;text-decoration:underline;text-underline-offset:.35rem;text-decoration-color:#9c8258}
+#poetry[open] {flex-basis:100%}
+#quote {max-width:38ch; margin:0 auto;color:var(--ink)}
+footer {position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0 max(1.4rem,env(safe-area-inset-bottom));font-size:.8rem;color:var(--quiet)}
+footer [lang=gd] {color:var(--gold)}
+footer a {padding-block:.5rem}
+@media (hover:hover) {button:hover,a:hover,summary:hover {color:#ffda90} .choices button:hover svg {stroke:#fff1ce}}
+@media (max-width:800px) {
+  :root {--width:min(90%,40rem)}
+  .woodland::before {height: min(68rem,125svh); background-position:center,center,center,48% 50%}
+  .mast {min-height:2.9rem;padding:.1rem 0}
+  .club,.wardrobe summary {font-size:.77rem}
+  .club img {width:1.55rem;height:1.6rem}
+  #scene {grid-template-columns:1fr;grid-template-areas:"intro" "visual" "choices" "lookup";min-height:0;padding: .25rem 0 1.25rem}
+  .intro {text-align:center; margin-bottom:.55rem}
+  h1 {display:flex;align-items:baseline;justify-content:center;gap:.22em; font-size:clamp(1.7rem,7.3vw,2.65rem)}
+  h1 span {display:inline;font-size:.81em}
+  h1 em {display:inline;font-size:1.08em;line-height:1;letter-spacing:-.05em}
+  .theatre {margin:0 calc((100% - 100vw)/2);width:100vw;max-width:43rem;justify-self:center}
+  .frame {mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 90%,transparent)}
+  figcaption {position:absolute;left:5%;right:5%;bottom:-44px;min-height:44px;font-size:.86rem;pointer-events:none}
+  #sceneLabel {position:absolute;left:0;bottom:calc(100% + .4rem)}
+  .filmknoppen {pointer-events:auto}
+  .choices {justify-self:start;align-items:center;gap:clamp(.65rem,3.8vw,1.4rem);margin:0 0 1rem}
+  .choices button {font-size:.96rem}
+  .choices svg {width:1.24em;height:1.24em}
+  .lookup {justify-self:center;width:100%;max-width:28rem}
+  .lookup label {font-size:.95rem;margin-bottom:.1rem}
+  footer {font-size:.8rem}
+}
+@media (max-width:370px) {
+  .mast {width:94%}.club,.wardrobe summary {font-size:.77rem;gap:.3rem}
+  figcaption {font-size:.79rem}
+}
+@media (max-width:385px) {
+  figcaption {position:static;padding:0 5%}
+  #sceneLabel {position:static}
+  .choices {justify-self:center}
+}
+@media (prefers-reduced-motion:reduce) {.particle {animation:none}}
+
+
+.film-link, .cinema a {color:var(--gold); text-decoration:underline; text-underline-offset:.23em}
+.film-link {display:inline-flex; align-items:center; min-height:44px; pointer-events:auto}
+#sceneLabel {position:absolute; left:0; bottom:100%; pointer-events:none}
+.cinema {width:min(92%,48rem); margin:0 auto; padding:1rem 0 3rem}
+.cinema nav {display:flex; align-items:center; flex-wrap:wrap; gap:.3rem 1.25rem}
+.cinema nav a,.cinema .save-film {display:inline-flex; align-items:center; min-height:44px}
+.cinema h1 {display:block; text-align:left; color:var(--gold); font-size:clamp(2rem,7vw,3.8rem); margin:.6rem 0 1rem}
+.cinema video {display:block; width:100%; aspect-ratio:5/4; background:#0a1512}
+.cinema .editions {margin-top:1rem}
+.editions [aria-current=page] {color:var(--ink); text-decoration-thickness:2px}
+.cinema .save-film {font-size:.92rem}
+@media (max-width:800px) {
+  figcaption {position:relative; left:auto; right:auto; bottom:auto; padding:0 5%; pointer-events:auto}
+  #sceneLabel {left:5%; bottom:100%}
+  .choices {justify-self:center; justify-content:space-between; gap:.6rem; width:100%; max-width:32rem; margin:.1rem 0 .8rem}
+  .choices button {gap:.22rem}
+}
+@media (max-width:350px) {.choices button {font-size:.85rem}.choices svg {width:1em}}
